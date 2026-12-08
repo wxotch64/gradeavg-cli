@@ -52,6 +52,12 @@ func TestParseWeightsRejectsZero(t *testing.T) {
 	}
 }
 
+func TestParseWeightsRejectsNegative(t *testing.T) {
+	if _, err := ParseWeights([]byte(`{"quiz":-2}`)); err == nil {
+		t.Fatal("expected an error for a negative weight")
+	}
+}
+
 func TestLoadWeightsFromHTTP(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
